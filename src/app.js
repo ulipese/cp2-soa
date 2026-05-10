@@ -1,32 +1,29 @@
-// ============================================================
-// app.js
-// Express application configuration
-// ============================================================
-
 const express = require("express");
 const errorHandler = require("./middlewares/errorHandler");
+const bootstrapContainer = require("./container/bootstrap");
 
-const pedidoRoutes = require("./routes/pedidoRoutes");
-const produtoRoutes = require("./routes/produtoRoutes");
-const clienteRoutes = require("./routes/clienteRoutes");
-const notificacaoRoutes = require("./routes/notificacaoRoutes");
+// ── Route factories ──
+const createPedidoRoutes = require("./routes/pedidoRoutes");
+const createProdutoRoutes = require("./routes/produtoRoutes");
+const createClienteRoutes = require("./routes/clienteRoutes");
+const createNotificacaoRoutes = require("./routes/notificacaoRoutes");
 
 const app = express();
 
 app.use(express.json());
 
-// ── Health check ─────────────────────────────────────────────
+const container = bootstrapContainer();
+
+// ── Health check ──
 app.get("/", (req, res) => {
   res.json({ status: "ok", mensagem: "Sistema de Pedidos - CP2 FIAP" });
 });
 
-// ── Domain routes ─────────────────────────────────────────────
-app.use("/pedidos", pedidoRoutes);
-app.use("/produtos", produtoRoutes);
-app.use("/clientes", clienteRoutes);
-app.use("/notificacoes", notificacaoRoutes);
+app.use("/pedidos", createPedidoRoutes(container));
+app.use("/produtos", createProdutoRoutes(container));
+app.use("/clientes", createClienteRoutes(container));
+app.use("/notificacoes", createNotificacaoRoutes(container));
 
-// ── Centralised error handler (must be last) ──────────────────
 app.use(errorHandler);
 
 module.exports = app;

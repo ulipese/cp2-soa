@@ -1,14 +1,17 @@
-// ============================================================
-// routes/pedidoRoutes.js
-// ============================================================
 const { Router } = require("express");
-const ctrl = require("../controllers/pedidoController");
-const router = Router();
+const PedidoController = require("../controllers/pedidoController");
 
-router.post("/", ctrl.criar);
-router.get("/", ctrl.listar);
-router.get("/:id", ctrl.buscarPorId);
-router.put("/:id/status", ctrl.atualizarStatus);
-router.get("/:id/notificacoes", ctrl.listarNotificacoesDoPedido);
+function createPedidoRoutes(container) {
+  const router = Router();
+  const ctrl = new PedidoController(container);
 
-module.exports = router;
+  router.post("/", ctrl.criar);
+  router.get("/", ctrl.listar);
+  router.get("/:id", ctrl.buscarPorId);
+  router.put("/:id/status", ctrl.atualizarStatus);
+  router.get("/:id/notificacoes", ctrl.listarNotificacoesDoPedido);
+
+  return router;
+}
+
+module.exports = createPedidoRoutes;

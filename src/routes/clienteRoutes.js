@@ -1,12 +1,15 @@
-// ============================================================
-// routes/clienteRoutes.js
-// ============================================================
 const { Router } = require("express");
-const ctrl = require("../controllers/clienteController");
-const router = Router();
+const ClienteController = require("../controllers/clienteController");
 
-router.post("/", ctrl.criar);
-router.get("/", ctrl.listar);
-router.get("/:id", ctrl.buscarPorId);
+function createClienteRoutes(container) {
+  const router = Router();
+  const ctrl = new ClienteController(container);
 
-module.exports = router;
+  router.post("/", ctrl.criar);
+  router.get("/", ctrl.listar);
+  router.get("/:id", ctrl.buscarPorId);
+
+  return router;
+}
+
+module.exports = createClienteRoutes;

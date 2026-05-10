@@ -1,12 +1,15 @@
-// ============================================================
-// routes/produtoRoutes.js
-// ============================================================
 const { Router } = require("express");
-const ctrl = require("../controllers/produtoController");
-const router = Router();
+const ProdutoController = require("../controllers/produtoController");
 
-router.post("/", ctrl.criar);
-router.get("/", ctrl.listar);
-router.get("/:id", ctrl.buscarPorId);
+function createProdutoRoutes(container) {
+  const router = Router();
+  const ctrl = new ProdutoController(container);
 
-module.exports = router;
+  router.post("/", ctrl.criar);
+  router.get("/", ctrl.listar);
+  router.get("/:id", ctrl.buscarPorId);
+
+  return router;
+}
+
+module.exports = createProdutoRoutes;

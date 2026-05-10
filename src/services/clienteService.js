@@ -1,23 +1,23 @@
-// ============================================================
-// services/clienteService.js
-// Business rules for customer management
-// ============================================================
-
-const clienteRepository = require("../repositories/clienteRepository");
 const { ClienteNaoEncontradoError } = require("../exceptions/AppError");
 
-function listarClientes() {
-  return clienteRepository.findAll();
+class ClienteService {
+  constructor(container) {
+    this.clienteRepository = container.resolve("ClienteRepository");
+  }
+
+  listarClientes() {
+    return this.clienteRepository.findAll();
+  }
+
+  buscarClientePorId(id) {
+    const cliente = this.clienteRepository.findById(id);
+    if (!cliente) throw new ClienteNaoEncontradoError(id);
+    return cliente;
+  }
+
+  criarCliente({ nome, email }) {
+    return this.clienteRepository.create({ nome, email });
+  }
 }
 
-function buscarClientePorId(id) {
-  const cliente = clienteRepository.findById(id);
-  if (!cliente) throw new ClienteNaoEncontradoError(id);
-  return cliente;
-}
-
-function criarCliente({ nome, email }) {
-  return clienteRepository.create({ nome, email });
-}
-
-module.exports = { listarClientes, buscarClientePorId, criarCliente };
+module.exports = ClienteService;

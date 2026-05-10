@@ -1,15 +1,15 @@
-// ============================================================
-// controllers/notificacaoController.js
-// ============================================================
-
-const notificacaoService = require("../services/notificacaoService");
-
-function listar(req, res, next) {
-  try {
-    return res.status(200).json(notificacaoService.listarNotificacoes());
-  } catch (err) {
-    return next(err);
+class NotificacaoController {
+  constructor(container) {
+    this.notificacaoService = container.resolve("NotificacaoService");
   }
+
+  listar = (req, res, next) => {
+    try {
+      return res.status(200).json(this.notificacaoService.listarNotificacoes());
+    } catch (err) {
+      return next(err);
+    }
+  };
 }
 
-module.exports = { listar };
+module.exports = NotificacaoController;

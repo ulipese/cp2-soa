@@ -1,26 +1,25 @@
-// ============================================================
-// repositories/clienteRepository.js
-// Data-access layer for the Cliente entity
-// ============================================================
+class ClienteRepository {
+  constructor(container) {
+    this.db = container.resolve("db");
+  }
 
-const db = require("../database/inMemoryDatabase");
+  findById(id) {
+    return this.db.clientes.find((c) => c.id === Number(id)) || null;
+  }
 
-function findById(id) {
-  return db.clientes.find((c) => c.id === Number(id)) || null;
+  findAll() {
+    return [...this.db.clientes];
+  }
+
+  create({ nome, email }) {
+    const novoCliente = {
+      id: this.db.clientes.length + 1,
+      nome,
+      email,
+    };
+    this.db.clientes.push(novoCliente);
+    return novoCliente;
+  }
 }
 
-function findAll() {
-  return [...db.clientes];
-}
-
-function create({ nome, email }) {
-  const novoCliente = {
-    id: db.clientes.length + 1,
-    nome,
-    email,
-  };
-  db.clientes.push(novoCliente);
-  return novoCliente;
-}
-
-module.exports = { findById, findAll, create };
+module.exports = ClienteRepository;

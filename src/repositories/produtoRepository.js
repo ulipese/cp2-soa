@@ -1,42 +1,41 @@
-// ============================================================
-// repositories/produtoRepository.js
-// Data-access layer for the Produto entity
-// ============================================================
+class ProdutoRepository {
+  constructor(container) {
+    this.db = container.resolve("db");
+  }
 
-const db = require("../database/inMemoryDatabase");
+  findById(id) {
+    return this.db.produtos.find((p) => p.id === Number(id)) || null;
+  }
 
-function findById(id) {
-  return db.produtos.find((p) => p.id === Number(id)) || null;
-}
+  findAll() {
+    return [...this.db.produtos];
+  }
 
-function findAll() {
-  return [...db.produtos];
-}
+  create({ nome, descricao, preco, quantidade_estoque }) {
+    const novoProduto = {
+      id: this.db.produtos.length + 1,
+      nome,
+      descricao,
+      preco,
+      quantidade_estoque,
+    };
+    this.db.produtos.push(novoProduto);
+    return novoProduto;
+  }
 
-function create({ nome, descricao, preco, quantidade_estoque }) {
-  const novoProduto = {
-    id: db.produtos.length + 1,
-    nome,
-    descricao,
-    preco,
-    quantidade_estoque,
-  };
-  db.produtos.push(novoProduto);
-  return novoProduto;
-}
+  decrementarEstoque(id, quantidade) {
+    const produto = this.db.produtos.find((p) => p.id === Number(id));
+    if (produto) {
+      produto.quantidade_estoque -= quantidade;
+    }
+  }
 
-function decrementarEstoque(id, quantidade) {
-  const produto = db.produtos.find((p) => p.id === Number(id));
-  if (produto) {
-    produto.quantidade_estoque -= quantidade;
+  incrementarEstoque(id, quantidade) {
+    const produto = this.db.produtos.find((p) => p.id === Number(id));
+    if (produto) {
+      produto.quantidade_estoque += quantidade;
+    }
   }
 }
 
-function incrementarEstoque(id, quantidade) {
-  const produto = db.produtos.find((p) => p.id === Number(id));
-  if (produto) {
-    produto.quantidade_estoque += quantidade;
-  }
-}
-
-module.exports = { findById, findAll, create, decrementarEstoque, incrementarEstoque };
+module.exports = ProdutoRepository;

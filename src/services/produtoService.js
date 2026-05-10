@@ -1,23 +1,23 @@
-// ============================================================
-// services/produtoService.js
-// Business rules for product management
-// ============================================================
-
-const produtoRepository = require("../repositories/produtoRepository");
 const { ProdutoNaoEncontradoError } = require("../exceptions/AppError");
 
-function listarProdutos() {
-  return produtoRepository.findAll();
+class ProdutoService {
+  constructor(container) {
+    this.produtoRepository = container.resolve("ProdutoRepository");
+  }
+
+  listarProdutos() {
+    return this.produtoRepository.findAll();
+  }
+
+  buscarProdutoPorId(id) {
+    const produto = this.produtoRepository.findById(id);
+    if (!produto) throw new ProdutoNaoEncontradoError(id);
+    return produto;
+  }
+
+  criarProduto({ nome, descricao, preco, quantidade_estoque }) {
+    return this.produtoRepository.create({ nome, descricao, preco, quantidade_estoque });
+  }
 }
 
-function buscarProdutoPorId(id) {
-  const produto = produtoRepository.findById(id);
-  if (!produto) throw new ProdutoNaoEncontradoError(id);
-  return produto;
-}
-
-function criarProduto({ nome, descricao, preco, quantidade_estoque }) {
-  return produtoRepository.create({ nome, descricao, preco, quantidade_estoque });
-}
-
-module.exports = { listarProdutos, buscarProdutoPorId, criarProduto };
+module.exports = ProdutoService;

@@ -1,10 +1,13 @@
-// ============================================================
-// routes/notificacaoRoutes.js
-// ============================================================
 const { Router } = require("express");
-const ctrl = require("../controllers/notificacaoController");
-const router = Router();
+const NotificacaoController = require("../controllers/notificacaoController");
 
-router.get("/", ctrl.listar);
+function createNotificacaoRoutes(container) {
+  const router = Router();
+  const ctrl = new NotificacaoController(container);
 
-module.exports = router;
+  router.get("/", ctrl.listar);
+
+  return router;
+}
+
+module.exports = createNotificacaoRoutes;

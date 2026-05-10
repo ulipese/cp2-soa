@@ -1,25 +1,24 @@
-// ============================================================
-// repositories/pagamentoRepository.js
-// Data-access layer for the Pagamento entity
-// ============================================================
+class PagamentoRepository {
+  constructor(container) {
+    this.db = container.resolve("db");
+  }
 
-const db = require("../database/inMemoryDatabase");
+  create({ pedido_id, valor, status, forma_pagamento }) {
+    const novoPagamento = {
+      id: this.db.nextId("pagamentos"),
+      pedido_id: Number(pedido_id),
+      valor,
+      status,
+      forma_pagamento: forma_pagamento || null,
+      data_pagamento: status === "APROVADO" ? new Date().toISOString() : null,
+    };
+    this.db.pagamentos.push(novoPagamento);
+    return novoPagamento;
+  }
 
-function create({ pedido_id, valor, status, forma_pagamento }) {
-  const novoPagamento = {
-    id: db.nextId("pagamentos"),
-    pedido_id: Number(pedido_id),
-    valor,
-    status,
-    forma_pagamento: forma_pagamento || null,
-    data_pagamento: status === "APROVADO" ? new Date().toISOString() : null,
-  };
-  db.pagamentos.push(novoPagamento);
-  return novoPagamento;
+  findByPedidoId(pedido_id) {
+    return this.db.pagamentos.filter((p) => p.pedido_id === Number(pedido_id));
+  }
 }
 
-function findByPedidoId(pedido_id) {
-  return db.pagamentos.filter((p) => p.pedido_id === Number(pedido_id));
-}
-
-module.exports = { create, findByPedidoId };
+module.exports = PagamentoRepository;

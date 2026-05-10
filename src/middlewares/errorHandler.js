@@ -1,8 +1,3 @@
-// ============================================================
-// middlewares/errorHandler.js
-// Centralised error-handling middleware
-// ============================================================
-
 const { AppError } = require("../exceptions/AppError");
 
 // eslint-disable-next-line no-unused-vars
@@ -14,7 +9,6 @@ function errorHandler(err, req, res, next) {
     });
   }
 
-  // Unexpected / unhandled errors
   console.error("[ERRO INTERNO]", err);
   return res.status(500).json({
     erro: "ErroInterno",

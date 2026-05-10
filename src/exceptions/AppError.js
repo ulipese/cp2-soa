@@ -1,8 +1,3 @@
-// ============================================================
-// exceptions/AppError.js
-// Base custom error class for all domain exceptions
-// ============================================================
-
 class AppError extends Error {
   constructor(message, statusCode = 400) {
     super(message);
